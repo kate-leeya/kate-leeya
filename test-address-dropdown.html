@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Dropdown Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: white;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        
+        select:disabled {
+            background-color: #f8f9fa;
+            color: #6c757d;
+        }
+        
+        .selected-values {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .selected-values h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        
+        .value-item {
+            margin: 5px 0;
+            padding: 5px 0;
+        }
+        
+        .value-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Philippine Address Cascading Dropdown Test</h1>
+        
+        <form>
+            <div class="form-group">
+                <label for="region">Region:</label>
+                <select id="region" name="region">
+                    <option value="">Select Region</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="province">Province:</label>
+                <select id="province" name="province" disabled>
+                    <option value="">Select Province</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="city">City/Municipality:</label>
+                <select id="city" name="city" disabled>
+                    <option value="">Select City/Municipality</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="district">District:</label>
+                <select id="district" name="district" disabled>
+                    <option value="">Select District</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="barangay">Barangay:</label>
+                <select id="barangay" name="barangay" disabled>
+                    <option value="">Select Barangay</option>
+                </select>
+            </div>
+        </form>
+        
+        <div class="selected-values" id="selectedValues" style="display: none;">
+            <h3>Selected Address:</h3>
+            <div class="value-item">
+                <span class="value-label">Region:</span>
+                <span id="selectedRegion">-</span>
+            </div>
+            <div class="value-item">
+                <span class="value-label">Province:</span>
+                <span id="selectedProvince">-</span>
+            </div>
+            <div class="value-item">
+                <span class="value-label">City:</span>
+                <span id="selectedCity">-</span>
+            </div>
+            <div class="value-item">
+                <span class="value-label">District:</span>
+                <span id="selectedDistrict">-</span>
+            </div>
+            <div class="value-item">
+                <span class="value-label">Barangay:</span>
+                <span id="selectedBarangay">-</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="address-dropdown.js"></script>
+    
+    <script>
+        // Additional functionality to show selected values and enable/disable dropdowns
+        function updateSelectedValues() {
+            const selectedValues = document.getElementById('selectedValues');
+            const region = regionSelect.value;
+            const province = provinceSelect.value;
+            const city = citySelect.value;
+            const district = districtSelect.value;
+            const barangay = barangaySelect.value;
+            
+            document.getElementById('selectedRegion').textContent = region || '-';
+            document.getElementById('selectedProvince').textContent = province || '-';
+            document.getElementById('selectedCity').textContent = city || '-';
+            document.getElementById('selectedDistrict').textContent = district || '-';
+            document.getElementById('selectedBarangay').textContent = barangay || '-';
+            
+            // Show selected values panel if at least region is selected
+            if (region) {
+                selectedValues.style.display = 'block';
+            } else {
+                selectedValues.style.display = 'none';
+            }
+        }
+        
+        function updateDropdownStates() {
+            provinceSelect.disabled = !regionSelect.value;
+            citySelect.disabled = !provinceSelect.value;
+            districtSelect.disabled = !citySelect.value;
+            barangaySelect.disabled = !districtSelect.value;
+        }
+        
+        // Add event listeners to update UI
+        regionSelect.addEventListener('change', () => {
+            updateSelectedValues();
+            updateDropdownStates();
+        });
+        
+        provinceSelect.addEventListener('change', () => {
+            updateSelectedValues();
+            updateDropdownStates();
+        });
+        
+        citySelect.addEventListener('change', () => {
+            updateSelectedValues();
+            updateDropdownStates();
+        });
+        
+        districtSelect.addEventListener('change', () => {
+            updateSelectedValues();
+            updateDropdownStates();
+        });
+        
+        barangaySelect.addEventListener('change', () => {
+            updateSelectedValues();
+            updateDropdownStates();
+        });
+        
+        // Initialize dropdown states
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDropdownStates();
+        });
+    </script>
+</body>
+</html>
